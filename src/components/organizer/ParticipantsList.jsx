@@ -1,4 +1,51 @@
-export const ParticipantsList = ({ eventId }) => {
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { Card } from '../common/Card';
+import { Button } from '../common/Button';
+import { Loading } from '../common/Loading';
+
+const styles = {
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: '24px'
+  },
+  title: {
+    fontSize: '28px',
+    fontWeight: 'bold'
+  },
+  tableContainer: {
+    overflowX: 'auto'
+  },
+  table: {
+    width: '100%',
+    borderCollapse: 'collapse'
+  },
+  th: {
+    textAlign: 'left',
+    padding: '12px',
+    backgroundColor: '#f7fafc',
+    borderBottom: '2px solid #e2e8f0',
+    fontWeight: '600',
+    color: '#2d3748'
+  },
+  tr: {
+    borderBottom: '1px solid #e2e8f0'
+  },
+  td: {
+    padding: '12px'
+  },
+  badge: {
+    padding: '4px 12px',
+    borderRadius: '12px',
+    fontSize: '12px',
+    fontWeight: '600'
+  }
+};
+
+export const ParticipantsList = () => {
+  const { eventId } = useParams();
   const [participants, setParticipants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');

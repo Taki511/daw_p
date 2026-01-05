@@ -1,6 +1,26 @@
-export const ViewSubmission = ({ paperId }) => {
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { Card } from '../common/Card';
+import { Button } from '../common/Button';
+import { Loading } from '../common/Loading';
+
+export const ViewSubmission = () => {
+  const { paperId } = useParams();
   const [submission, setSubmission] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const styles = {
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: '24px'
+    },
+    title: {
+      fontSize: '28px',
+      fontWeight: 'bold'
+    }
+  };
 
   useEffect(() => {
     fetchSubmission();

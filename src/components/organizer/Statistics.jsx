@@ -1,10 +1,54 @@
 import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { Card } from '../common/Card';
 import { Loading } from '../common/Loading';
 import { Button } from '../common/Button';
-// import { organizerAPI } from '../../services/api';
 
-export const Statistics = ({ eventId }) => {
+const styles = {
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: '24px'
+  },
+  title: {
+    fontSize: '28px',
+    fontWeight: 'bold'
+  },
+  statsGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+    gap: '16px',
+    marginBottom: '24px'
+  },
+  statCard: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '16px'
+  },
+  statIcon: {
+    fontSize: '32px',
+    padding: '16px',
+    backgroundColor: '#667eea',
+    borderRadius: '8px',
+    color: 'white',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  statValue: {
+    fontSize: '24px',
+    fontWeight: 'bold',
+    color: '#2d3748'
+  },
+  statLabel: {
+    fontSize: '14px',
+    color: '#718096'
+  }
+};
+
+export const Statistics = () => {
+  const { eventId } = useParams();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 

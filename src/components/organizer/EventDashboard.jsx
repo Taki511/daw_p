@@ -1,4 +1,45 @@
-export const EventDashboard = ({ eventId }) => {
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { Card } from '../common/Card';
+import { Button } from '../common/Button';
+import { Loading } from '../common/Loading';
+
+const styles = {
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: '24px'
+  },
+  title: {
+    fontSize: '28px',
+    fontWeight: 'bold',
+    color: '#2d3748'
+  },
+  statsGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+    gap: '16px',
+    marginBottom: '24px'
+  },
+  quickStat: {
+    textAlign: 'center',
+    padding: '20px'
+  },
+  statNumber: {
+    fontSize: '32px',
+    fontWeight: 'bold',
+    color: '#667eea',
+    marginBottom: '8px'
+  },
+  statText: {
+    fontSize: '14px',
+    color: '#718096'
+  }
+};
+
+export const EventDashboard = () => {
+  const { eventId } = useParams();
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
 

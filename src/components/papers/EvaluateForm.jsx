@@ -1,4 +1,14 @@
-export const EvaluateForm = ({ paperId }) => {
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { Card } from '../common/Card';
+import { Button } from '../common/Button';
+import { Loading } from '../common/Loading';
+import { Input } from '../forms/Input';
+import { Textarea } from '../forms/Textarea';
+import { Select } from '../forms/Select';
+
+export const EvaluateForm = () => {
+  const { paperId } = useParams();
   const [paper, setPaper] = useState(null);
   const [evaluation, setEvaluation] = useState({
     originality: 0,

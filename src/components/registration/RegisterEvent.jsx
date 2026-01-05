@@ -1,4 +1,13 @@
-export const RegisterEvent = ({ eventId }) => {
+import React, { useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { Card } from '../common/Card';
+import { Button } from '../common/Button';
+import { Input } from '../forms/Input';
+import { Textarea } from '../forms/Textarea';
+import { Checkbox } from '../forms/Checkbox';
+
+export const RegisterEvent = () => {
+  const { eventId, workshopId } = useParams();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',

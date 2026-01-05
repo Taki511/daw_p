@@ -151,11 +151,11 @@ function App() {
 
         {/* Events Pages (Public) */}
         <Route path="/events" element={<MainLayout><EventsPage /></MainLayout>} />
-        <Route path="/events/:eventId" element={<MainLayout><EventDetails eventId={null} /></MainLayout>} />
+        <Route path="/events/:eventId" element={<MainLayout><EventDetails /></MainLayout>} />
 
         {/* Workshops Pages (Public View) */}
         <Route path="/workshops" element={<MainLayout><WorkshopsPage /></MainLayout>} />
-        <Route path="/workshops/:workshopId" element={<MainLayout><WorkshopDetails workshopId={null} /></MainLayout>} />
+        <Route path="/workshops/:workshopId" element={<MainLayout><WorkshopDetails /></MainLayout>} />
 
        
         {/* AUTHENTICATION ROUTES */}
@@ -222,7 +222,7 @@ function App() {
         <Route path="/organizer/events/:eventId" element={
           <ProtectedRoute requiredRole="organizer">
             <DashboardLayout>
-              <EventDashboard eventId={null} />
+              <EventDashboard />
             </DashboardLayout>
           </ProtectedRoute>
         } />
@@ -230,7 +230,7 @@ function App() {
         <Route path="/organizer/events/:eventId/edit" element={
           <ProtectedRoute requiredRole="organizer">
             <DashboardLayout>
-              <EditEvent eventId={null} />
+              <EditEvent />
             </DashboardLayout>
           </ProtectedRoute>
         } />
@@ -238,7 +238,7 @@ function App() {
         <Route path="/organizer/events/:eventId/participants" element={
           <ProtectedRoute requiredRole="organizer">
             <DashboardLayout>
-              <ParticipantsList eventId={null} />
+              <ParticipantsList />
             </DashboardLayout>
           </ProtectedRoute>
         } />
@@ -246,7 +246,7 @@ function App() {
         <Route path="/organizer/events/:eventId/sessions" element={
           <ProtectedRoute requiredRole="organizer">
             <DashboardLayout>
-              <SessionsManagement eventId={null} />
+              <SessionsManagement />
             </DashboardLayout>
           </ProtectedRoute>
         } />
@@ -254,7 +254,7 @@ function App() {
         <Route path="/organizer/events/:eventId/statistics" element={
           <ProtectedRoute requiredRole="organizer">
             <DashboardLayout>
-              <Statistics eventId={null} />
+              <Statistics />
             </DashboardLayout>
           </ProtectedRoute>
         } />
@@ -278,13 +278,13 @@ function App() {
 
         <Route path="/papers/:paperId" element={
           <ProtectedRoute>
-            <MainLayout><ViewSubmission paperId={null} /></MainLayout>
+            <MainLayout><ViewSubmission /></MainLayout>
           </ProtectedRoute>
         } />
 
         <Route path="/papers/:paperId/edit" element={
           <ProtectedRoute>
-            <MainLayout><SubmitPaper paperId={null} /></MainLayout>
+            <MainLayout><SubmitPaper /></MainLayout>
           </ProtectedRoute>
         } />
 
@@ -310,7 +310,7 @@ function App() {
         <Route path="/evaluator/papers/:paperId/evaluate" element={
           <ProtectedRoute requiredRole="evaluator">
             <DashboardLayout>
-              <EvaluateForm paperId={null} />
+              <EvaluateForm />
             </DashboardLayout>
           </ProtectedRoute>
         } />
@@ -333,13 +333,13 @@ function App() {
 
         <Route path="/events/:eventId/register" element={
           <ProtectedRoute>
-            <MainLayout><RegisterEvent eventId={null} /></MainLayout>
+            <MainLayout><RegisterEvent /></MainLayout>
           </ProtectedRoute>
         } />
 
         <Route path="/workshops/:workshopId/register" element={
           <ProtectedRoute>
-            <MainLayout><RegisterEvent workshopId={null} /></MainLayout>
+            <MainLayout><RegisterEvent /></MainLayout>
           </ProtectedRoute>
         } />
 
@@ -355,13 +355,13 @@ function App() {
 
         <Route path="/sessions/:sessionId/live" element={
           <ProtectedRoute>
-            <MainLayout><LiveSession sessionId={null} /></MainLayout>
+            <MainLayout><LiveSession /></MainLayout>
           </ProtectedRoute>
         } />
 
-        
+
         {/* CERTIFICATES ROUTES (Protected) */}
-        
+
 
         <Route path="/certificates" element={
           <ProtectedRoute>
@@ -371,7 +371,7 @@ function App() {
 
         <Route path="/certificates/:certificateId/preview" element={
           <ProtectedRoute>
-            <MainLayout><CertificatePreview certificateId={null} /></MainLayout>
+            <MainLayout><CertificatePreview /></MainLayout>
           </ProtectedRoute>
         } />
 
